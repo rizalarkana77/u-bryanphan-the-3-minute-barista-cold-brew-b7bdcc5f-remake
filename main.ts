@@ -16,6 +16,13 @@ if (RECIPE.length > 180) {
 if (RECIPE.includes("\n")) {
   throw new Error("Recipe must be exactly one line");
 }
+// Guard the five required elements so a future edit cannot silently drop one:
+// exact grams, grind cue, steep time, dilution ratio, anti-bitterness secret.
+for (const required of ["90g", "720g", "coarse", "14h", "1:1.2", "Secret:"]) {
+  if (!RECIPE.includes(required)) {
+    throw new Error(`Recipe is missing required element: ${required}`);
+  }
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
